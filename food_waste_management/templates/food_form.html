@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}{{ 'Edit' if item else 'Add' }} Food{% endblock %}
+{% block content %}
+<div class="form-card mx-auto wide"><h2>{{ 'Edit food item' if item else 'Add food item' }}</h2>
+<form method="post">
+<div class="row g-3">
+<div class="col-md-6"><label class="form-label">Food name</label><input class="form-control" name="name" required value="{{ item.name if item else '' }}"></div>
+<div class="col-md-6"><label class="form-label">Category</label><select class="form-select" name="category">{% for c in ['Fruits','Vegetables','Dairy','Grains','Meat','Bakery','Packaged Food','Other'] %}<option {% if item and item.category == c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
+<div class="col-md-4"><label class="form-label">Quantity</label><input class="form-control" type="number" min="0.01" step="0.01" name="quantity" required value="{{ item.quantity if item else '' }}"></div>
+<div class="col-md-4"><label class="form-label">Unit</label><select class="form-select" name="unit">{% for u in ['kg','g','litre','ml','pieces','packets'] %}<option {% if item and item.unit == u %}selected{% endif %}>{{ u }}</option>{% endfor %}</select></div>
+<div class="col-md-4"><label class="form-label">Purchase date</label><input class="form-control" type="date" name="purchase_date" required value="{{ item.purchase_date.isoformat() if item else today }}"></div>
+<div class="col-md-6"><label class="form-label">Expiry date</label><input class="form-control" type="date" name="expiry_date" required value="{{ item.expiry_date.isoformat() if item else '' }}"></div>
+<div class="col-12"><label class="form-label">Notes (optional)</label><textarea class="form-control" name="notes" rows="3">{{ item.notes if item else '' }}</textarea></div>
+</div><button class="btn btn-success mt-4">{{ 'Save changes' if item else 'Add item' }}</button> <a class="btn btn-outline-secondary mt-4" href="{{ url_for('dashboard') }}">Cancel</a>
+</form></div>
+{% endblock %}

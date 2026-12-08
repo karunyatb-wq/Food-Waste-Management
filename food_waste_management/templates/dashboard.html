@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- Dashboard Heading -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Welcome to Dashboard</h2>
+            <p class="text-light">Manage your food inventory and reduce waste.</p>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body">
+                    <h5>Total Items</h5>
+                    <h2>{{ total }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body">
+                    <h5>Fresh Items</h5>
+                    <h2>{{ fresh }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body">
+                    <h5>Near Expiry</h5>
+                    <h2>{{ near }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body">
+                    <h5>Expired Items</h5>
+                    <h2>{{ expired }}</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Food Inventory -->
+    <div class="card inventory-card">
+
+        <div class="card-header">
+            <h4>Food Inventory</h4>
+        </div>
+
+        <div class="card-body table-responsive">
+
+            <table class="table table-dark table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in items %}
+
+                    <tr>
+                        <td>{{ item.name }}</td>
+
+                        <td>{{ item.category }}</td>
+
+                        <td>{{ item.quantity }}</td>
+
+                        <td>
+                            {% if item.status == 'Fresh' %}
+                                <span class="badge bg-success">Fresh</span>
+
+                            {% elif item.status == 'Near Expiry' %}
+                                <span class="badge bg-warning text-dark">Near Expiry</span>
+
+                            {% elif item.status == 'Expired' %}
+                                <span class="badge bg-danger">Expired</span>
+
+                            {% else %}
+                                <span class="badge bg-secondary">{{ item.status }}</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <a href="{{ url_for('edit_food', item_id=item.id) }}"
+                               class="btn btn-sm btn-primary">
+                                Edit
+                            </a>
+
+                            <form method="POST"
+                                  action="{{ url_for('delete_food', item_id=item.id) }}"
+                                  style="display:inline;">
+
+                                <button type="submit"
+                                        class="btn btn-sm btn-danger"
+                                        onclick="return confirm('Are you sure you want to delete this item?')">
+                                    Delete
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="5" class="text-center">
+                            No food items available. Add your food items!
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

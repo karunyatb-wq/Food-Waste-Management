@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}FOOD MANAGEMENT SYSTEM | Reduce Food Waste{% endblock %}
+{% block content %}
+<section class="hero p-5 rounded-4 text-white">
+  <h1 class="display-5 fw-bold">Manage food. Reduce waste.</h1>
+  <p class="lead mt-3">Track food inventory, receive expiry alerts and record surplus food donations in one place.</p>
+  <a class="btn btn-light btn-lg mt-2" href="{{ url_for('register') }}">Get started</a>
+</section>
+<div class="row g-4 mt-3">
+  <div class="col-md-4"><div class="card h-100"><div class="card-body"><h5>Expiry tracking</h5><p>See which food products are fresh, nearing expiry or expired.</p></div></div></div>
+  <div class="col-md-4"><div class="card h-100"><div class="card-body"><h5>Inventory management</h5><p>Keep product names, quantities and dates organized.</p></div></div></div>
+  <div class="col-md-4"><div class="card h-100"><div class="card-body"><h5>Donation records</h5><p>Record suitable surplus food shared with recipients.</p></div></div></div>
+</div>
+{% endblock %}

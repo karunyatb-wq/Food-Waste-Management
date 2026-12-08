@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Admin{% endblock %}
+{% block content %}<h2>Administrator overview</h2><h5 class="mt-4">Registered users ({{ users|length }})</h5>
+<div class="card"><div class="table-responsive"><table class="table mb-0"><thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead><tbody>{% for u in users %}<tr><td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td></tr>{% endfor %}</tbody></table></div></div>
+<h5 class="mt-4">All food items ({{ items|length }})</h5><div class="card"><div class="table-responsive"><table class="table mb-0"><thead><tr><th>Food</th><th>Owner</th><th>Quantity</th><th>Expiry</th><th>Status</th></tr></thead><tbody>{% for i in items %}<tr><td>{{ i.name }}</td><td>{{ i.owner.name }}</td><td>{{ i.quantity }} {{ i.unit }}</td><td>{{ i.expiry_date }}</td><td>{{ i.status }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}
